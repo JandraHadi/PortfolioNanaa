@@ -1,0 +1,42 @@
+---
+interface Props {
+  class?: string;
+  size?: number;
+  [attr: string]: unknown;
+}
+const { class: cls = '', size = 160, ...rest } = Astro.props;
+const angles = [0, 60, 120, 180, 240, 300];
+---
+
+<svg
+  class={cls}
+  width={size}
+  height={size}
+  viewBox="-100 -100 200 200"
+  aria-hidden="true"
+  focusable="false"
+  {...rest}
+>
+  <g>
+    {angles.map((a) => (
+      <path
+        d="M0 0 C-26 -30 -24 -72 0 -92 C24 -72 26 -30 0 0Z"
+        transform={`rotate(${a})`}
+        fill="#fff5f8"
+        stroke="#f994b3"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+    ))}
+    {angles.map((a) => (
+      <path d="M0 -8 L0 -62" transform={`rotate(${a})`} stroke="#ffb6cd" stroke-width="1.5" stroke-linecap="round" />
+    ))}
+    {[20, 80, 140, 200, 260, 320].map((a) => (
+      <g transform={`rotate(${a})`}>
+        <path d="M0 0 L0 -34" stroke="#d9b45c" stroke-width="1.5" />
+        <ellipse cx="0" cy="-37" rx="3" ry="6" fill="#d9b45c" />
+      </g>
+    ))}
+    <circle r="5" fill="#f3dca6" />
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+---
+import Lily from '../Lily.astro';
+import SectionHeading from '../SectionHeading.astro';
+import { interests } from '../../data/profile';
+
+const lines = 'background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#ffd3e1 31px,#ffd3e1 32px)';
+---
+
+<section id="journal" class="section" aria-labelledby="journal-title">
+  <div class="container-page">
+    <SectionHeading
+      id="journal-title"
+      eyebrow="My Little Journal"
+      title="Halaman-halaman kecilku"
+      subtitle="Tempat untuk hal-hal yang membuatku jatuh cinta."
+    />
+
+    <div class="relative mx-auto mt-14 grid max-w-4xl overflow-hidden rounded-lg bg-white shadow-bloom md:grid-cols-2" data-reveal>
+      <span class="absolute left-1/2 top-0 z-10 hidden h-full w-px bg-pink-200 md:block" aria-hidden="true"></span>
+      <span class="absolute -top-2 left-8 z-10 h-6 w-20 -rotate-3 bg-gold-300/70" aria-hidden="true"></span>
+
+      <div class="px-7 pb-8 pt-10 sm:px-10" style={lines}>
+        <h3 class="font-serif text-2xl italic leading-8">Hari ini aku suka…</h3>
+        <ul class="mt-8 space-y-8 leading-8">
+          {interests.map((i) => (
+            <li>
+              <span class="mr-2 text-pink-400" aria-hidden="true">✿</span>
+              <strong class="font-serif text-xl">{i.title}</strong>
+              <span class="text-ink-soft"> · {i.note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="flex flex-col items-center justify-center gap-4 bg-pink-50/60 px-7 py-12 text-center sm:px-10">
+        <Lily size={96} class="w-20 opacity-90" data-float="slow" />
+        <p class="font-serif text-2xl italic">Halaman yang masih kosong</p>
+        <p class="max-w-xs text-ink-soft">Belum ada cerita atau tulisan yang dibagikan di sini. Siapa tahu nanti terisi.</p>
+      </div>
+    </div>
+  </div>
+</section>

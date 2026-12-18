@@ -1,0 +1,54 @@
+---
+import Lily from './Lily.astro';
+import { publicFileExists } from '../lib/local-image';
+
+interface Props {
+  src?: string | null;
+  alt: string;
+  width: number;
+  height: number;
+  /** Sizing classes (e.g. aspect ratio) applied to both the image and the fallback. */
+  class?: string;
+  fit?: 'cover' | 'contain';
+  position?: string;
+  loading?: 'lazy' | 'eager';
+  /** Text shown in the placeholder when the file is missing. */
+  label?: string;
+}
+
+const {
+  src = null,
+  alt,
+  width,
+  height,
+  class: cls = '',
+  fit = 'cover',
+  position = 'center',
+  loading = 'lazy',
+  label = 'foto segera hadir',
+} = Astro.props;
+
+const exists = !!src && publicFileExists(src);
+---
+
+{exists ? (
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    decoding="async"
+    class={`${fit === 'contain' ? 'object-contain' : 'object-cover'} ${cls}`}
+    style={`object-position:${position}`}
+  />
+) : (
+  <div
+    role="img"
+    aria-label={label}
+    class={`flex flex-col items-center justify-center gap-3 border-2 border-dashed border-pink-200 bg-gradient-to-b from-pink-50 to-cream px-4 text-center ${cls}`}
+  >
+    <Lily size={72} class="w-14 opacity-80" />
+    <span class="font-serif text-base italic text-ink-faint">{label}</span>
+  </div>
+)}

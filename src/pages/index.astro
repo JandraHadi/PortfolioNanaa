@@ -1,16 +1,28 @@
 ---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Preview from '../components/home/Preview.astro';
+import About from '../components/home/About.astro';
+import Journey from '../components/home/Journey.astro';
+import Achievements from '../components/home/Achievements.astro';
+import Journal from '../components/home/Journal.astro';
+import Gallery from '../components/home/Gallery.astro';
+import SpotifyPlaylist from '../components/home/SpotifyPlaylist.astro';
+import Closing from '../components/home/Closing.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<MainLayout>
+  <Hero />
+  <Preview />
+  <About />
+  <Journey />
+  <Achievements />
+  <Journal />
+  <Gallery />
+  <SpotifyPlaylist />
+  <Closing />
+</MainLayout>
+
+<script>
+  import '../scripts/home-animations';
+</script>

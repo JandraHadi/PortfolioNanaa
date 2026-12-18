@@ -1,0 +1,18 @@
+---
+import { findCvPdf } from '../lib/local-image';
+
+interface Props {
+  class?: string;
+  variant?: 'primary' | 'outline';
+}
+const { class: cls = '', variant = 'outline' } = Astro.props;
+
+// Renders only if a real PDF exists in /public (or /public/cv). Nothing is generated.
+const cv = findCvPdf();
+---
+
+{cv && (
+  <a href={cv} download class={`btn btn-${variant} btn-lg ${cls}`}>
+    <span aria-hidden="true">↓</span> Download CV
+  </a>
+)}

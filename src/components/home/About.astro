@@ -1,0 +1,45 @@
+---
+import Lily from '../Lily.astro';
+import SafeImage from '../SafeImage.astro';
+import CvDownload from '../CvDownload.astro';
+import { lensPhotos, profile } from '../../data/profile';
+
+const traits = ['Ceria', 'Lembut', 'Baik', 'Ekspresif'];
+const [moon, pinkSky] = lensPhotos;
+---
+
+<section id="tentang" class="section bg-cream/60" aria-labelledby="tentang-title">
+  <div class="container-page grid items-center gap-14 md:grid-cols-2">
+    <div class="relative mx-auto h-[26rem] w-full max-w-md sm:h-[30rem]" data-reveal>
+      <figure class="absolute left-0 top-4 w-3/5 -rotate-6 rounded-md bg-white p-3 pb-8 shadow-soft">
+        <SafeImage src={pinkSky.src} alt={pinkSky.alt} width={500} height={600} position={pinkSky.position} class="aspect-[5/6] w-full" />
+        <span class="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-3 bg-gold-300/70" aria-hidden="true"></span>
+      </figure>
+      <figure class="absolute bottom-0 right-0 w-1/2 rotate-6 rounded-md bg-white p-3 pb-8 shadow-soft">
+        <SafeImage src={moon.src} alt={moon.alt} width={500} height={500} position={moon.position} class="aspect-square w-full" />
+        <span class="absolute -top-3 right-6 h-6 w-16 -rotate-6 bg-pink-200/80" aria-hidden="true"></span>
+      </figure>
+      <Lily class="absolute bottom-6 left-4 w-20" data-float="slow" />
+    </div>
+
+    <div>
+      <p class="eyebrow" data-reveal>About Me</p>
+      <h2 id="tentang-title" class="mt-3" data-reveal>Halo, aku {profile.nickname}</h2>
+      <p class="mt-5 text-ink-soft" data-reveal>
+        Aku ceria, lembut, dan cukup ekspresif, jadi apa yang kurasakan biasanya mudah terbaca.
+      </p>
+      <p class="mt-4 text-ink-soft" data-reveal>
+        Sehari-hari aku belajar di Program Studi Kebidanan, {profile.institution}: dunia yang dekat dengan kepedulian pada sesama.
+      </p>
+      <p class="mt-4 text-ink-soft" data-reveal>
+        Di luar kelas, aku jatuh cinta pada cerita romance, menulis, menangkap momen lewat foto, dan lagu-lagu Shawn Mendes.
+      </p>
+      <ul class="mt-6 flex flex-wrap gap-2" data-reveal aria-label="Sedikit tentang kepribadian Nana">
+        {traits.map((t) => (
+          <li class="rounded-pill border border-dashed border-pink-300 bg-white px-4 py-1 font-serif text-lg italic text-pink-600">{t}</li>
+        ))}
+      </ul>
+      <div class="mt-8" data-reveal><CvDownload /></div>
+    </div>
+  </div>
+</section>

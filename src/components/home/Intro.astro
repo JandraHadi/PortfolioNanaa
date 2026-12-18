@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Lily from '../Lily.astro';
+import scrap1 from '../../assets/placeholders/scrap-1.svg';
+import scrap2 from '../../assets/placeholders/scrap-2.svg';
+---
+
+<section id="tentang" class="section bg-cream/60" aria-labelledby="tentang-title">
+  <div class="container-page grid items-center gap-14 md:grid-cols-2">
+    <div class="relative mx-auto h-[26rem] w-full max-w-md sm:h-[30rem]" data-reveal>
+      <figure class="absolute left-0 top-4 w-3/5 -rotate-6 rounded-md bg-white p-3 pb-10 shadow-soft">
+        <Image src={scrap1} alt="Foto kenangan Nana (placeholder)" width={500} height={600} loading="lazy" class="aspect-[5/6] w-full object-cover" />
+        <figcaption class="mt-2 text-center font-serif text-lg italic text-ink-soft">pagi di taman</figcaption>
+        <span class="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-3 bg-gold-300/70" aria-hidden="true"></span>
+      </figure>
+      <figure class="absolute bottom-0 right-0 w-1/2 rotate-6 rounded-md bg-white p-3 pb-8 shadow-soft">
+        <Image src={scrap2} alt="Foto kenangan kedua (placeholder)" width={500} height={500} loading="lazy" class="aspect-square w-full object-cover" />
+        <span class="absolute -top-3 right-6 h-6 w-16 -rotate-6 bg-pink-200/80" aria-hidden="true"></span>
+      </figure>
+      <Lily class="absolute bottom-6 left-4 w-20" data-float="slow" />
+    </div>
+
+    <div>
+      <p class="eyebrow" data-reveal>Tentang Saya</p>
+      <h2 id="tentang-title" class="mt-3" data-reveal>Sedikit cerita dari Nana</h2>
+      <p class="mt-5 text-ink-soft" data-reveal>
+        Aku suka hal-hal kecil yang indah: warna pastel, tulisan tangan, dan secangkir teh hangat saat bekerja. Setiap proyek kuperlakukan seperti kuncup lily yang butuh waktu dan perhatian untuk mekar.
+      </p>
+      <p class="mt-4 text-ink-soft" data-reveal>
+        Di sini kamu bisa melihat potongan perjalananku: karya, eksperimen, dan hal-hal yang kupelajari di sepanjang jalan.
+      </p>
+      <p class="mt-6 inline-block -rotate-1 rounded-md border border-dashed border-pink-300 bg-white px-4 py-2 font-serif text-xl italic text-pink-600" data-reveal>
+        “Mekar tidak perlu terburu-buru.”
+      </p>
+    </div>
+  </div>
+</section>

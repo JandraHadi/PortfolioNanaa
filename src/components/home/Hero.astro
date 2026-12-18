@@ -1,0 +1,82 @@
+---
+import Button from '../Button.astro';
+import Lily from '../Lily.astro';
+import { publicFileExists } from '../../lib/local-image';
+import { profile } from '../../data/profile';
+
+// Original photo, served untouched from /public. Falls back gracefully if missing.
+const portraitSrc = profile.portrait.src;
+const portraitExists = publicFileExists(portraitSrc);
+// The source photo is landscape (4032x2216) and the subject sits at ~48% from the
+// left, so the 4:5 frame crops the sides. Tune the focus in data/profile.ts.
+const portraitPosition = profile.portrait.position;
+
+const petals = [
+  { left: '8%', top: '12%', s: 18, r: 20 },
+  { left: '46%', top: '6%', s: 14, r: -30 },
+  { left: '90%', top: '22%', s: 20, r: 50 },
+  { left: '4%', top: '70%', s: 16, r: -10 },
+  { left: '52%', top: '88%', s: 18, r: 35 },
+];
+---
+
+<section class="relative isolate overflow-hidden" aria-labelledby="hero-title">
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-pink-50 via-ivory to-ivory" aria-hidden="true"></div>
+
+  {petals.map((p) => (
+    <span
+      data-petal
+      aria-hidden="true"
+      class="pointer-events-none absolute -z-10 block rounded-[100%_0_100%_0] bg-pink-200/70"
+      style={`left:${p.left};top:${p.top};width:${p.s}px;height:${p.s * 1.4}px;transform:rotate(${p.r}deg)`}
+    ></span>
+  ))}
+
+  <div class="container-page grid items-center gap-12 py-16 md:grid-cols-2 md:py-24 lg:gap-20">
+    <div class="order-2 text-center md:order-1 md:text-left">
+      <p class="eyebrow" data-hero-item data-reveal>Portfolio nana</p>
+      <h1 id="hero-title" class="mt-4" data-hero-item data-reveal>
+        Selamat datang di dunia kecil <em class="text-pink-500">Nana</em>
+      </h1>
+      <p class="mt-4 font-serif text-xl font-semibold text-ink" data-hero-item data-reveal>
+        {profile.fullName}
+      </p>
+      <p class="mx-auto mt-1 max-w-lg text-ink-soft md:mx-0" data-hero-item data-reveal>
+        {profile.status} · {profile.institution}
+      </p>
+      <p class="mx-auto mt-5 max-w-lg text-lg text-ink-soft md:mx-0" data-hero-item data-reveal>
+        Di sini aku menyimpan perjalanan, hal-hal yang kusuka, dan potongan hari yang ingin kuingat.
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4 md:justify-start" data-hero-item data-reveal>
+        <Button href="#tentang" size="lg">About Me</Button>
+        <Button href="#journey" variant="outline" size="lg">My Journey</Button>
+      </div>
+    </div>
+
+    <div class="relative order-1 mx-auto w-full max-w-sm md:order-2 md:max-w-md" data-hero-item data-reveal>
+      <div class="absolute -inset-3 rounded-t-[999px] rounded-b-[2rem] border-2 border-dashed border-pink-300" aria-hidden="true"></div>
+      <div class="relative overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-pink-100 shadow-bloom">
+        {portraitExists ? (
+          <img
+            src={portraitSrc}
+            alt={profile.portrait.alt}
+            width="600"
+            height="750"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-[4/5] h-auto w-full object-cover"
+            style={`object-position:${portraitPosition}`}
+          />
+        ) : (
+          <div class="flex aspect-[4/5] w-full flex-col items-center justify-center gap-4 bg-gradient-to-b from-pink-100 to-cream text-center" role="img" aria-label="Tempat potret, foto belum ditambahkan">
+            <Lily size={120} class="w-28 opacity-90" />
+            <span class="font-serif text-xl italic text-ink-faint">potret Nana segera hadir</span>
+          </div>
+        )}
+      </div>
+      <Lily class="absolute -bottom-8 -left-8 w-24 sm:w-32" data-float aria-hidden="true" />
+      <Lily class="absolute -right-6 -top-4 w-16 sm:w-20" data-float="slow" aria-hidden="true" />
+    </div>
+  </div>
+</section>

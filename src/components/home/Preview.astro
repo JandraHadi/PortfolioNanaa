@@ -1,0 +1,42 @@
+---
+import Lily from '../Lily.astro';
+
+const cards = [
+  {
+    eyebrow: 'Sisi personal',
+    title: 'Hal-hal yang kusuka',
+    text: 'Mengurai benang aticintā pada lembaran pustaka. Aku mengabadikan kenangan di dalam sebuah pantulan citra.',
+    links: [
+      { href: '#journal', label: 'My Little Journal' },
+      { href: '#lens', label: 'Through My Lens' },
+    ],
+  },
+  {
+    eyebrow: 'Sisi profesional',
+    title: 'Perjalanan & pencapaian',
+    text: 'Pendidikan, organisasi, pengalaman kegiatan, dan penghargaan.',
+    links: [
+      { href: '#journey', label: 'My Journey' },
+      { href: '#prestasi', label: 'Achievements' },
+    ],
+  },
+];
+---
+
+<section class="pb-4" aria-label="Pratinjau isi website">
+  <div class="container-page grid gap-6 md:grid-cols-2">
+    {cards.map((c) => (
+      <article class="card relative overflow-hidden" data-reveal>
+        <Lily class="absolute -right-6 -top-6 w-24 opacity-60" />
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h3 class="mt-2">{c.title}</h3>
+        <p class="mt-2 text-ink-soft">{c.text}</p>
+        <ul class="mt-4 flex flex-wrap gap-3">
+          {c.links.map((l) => (
+            <li><a href={l.href} class="font-bold">{l.label} <span aria-hidden="true">→</span></a></li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>

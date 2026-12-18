@@ -1,0 +1,38 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { journey } from '../../data/profile';
+---
+
+<section id="journey" class="section" aria-labelledby="journey-title">
+  <div class="container-page">
+    <SectionHeading
+      id="journey-title"
+      eyebrow="My Journey"
+      title="Langkah-langkah kecil yang kutempuh"
+      subtitle="Dari bangku belajar, organisasi, sampai kegiatan lapangan."
+    />
+
+    <ol class="relative mx-auto mt-14 max-w-3xl space-y-14 border-l-2 border-dashed border-pink-300 pl-8 sm:pl-12">
+      {journey.map((ch) => (
+        <li class="relative" data-reveal>
+          <span
+            class="absolute -left-[3.19rem] top-0 flex h-9 w-9 items-center justify-center rounded-full bg-pink-100 text-pink-500 shadow-soft sm:-left-[4.19rem]"
+            aria-hidden="true"
+          >✿</span>
+          <p class="eyebrow">{ch.label}</p>
+          <h3 class="mt-1">{ch.title}</h3>
+          <p class="mt-2 text-ink-soft">{ch.intro}</p>
+          <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+            {ch.items.map((it) => (
+              <li class="card !p-5">
+                <p class="font-serif text-xl font-semibold">{it.title}</p>
+                {it.detail && <p class="mt-1 text-sm text-ink-soft">{it.detail}</p>}
+                {it.todo && <p class="mt-1 text-sm italic text-ink-faint">cerita lengkapnya menyusul</p>}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

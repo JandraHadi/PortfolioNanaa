@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* ==========================================================
+   Nana — Lily Bloom · Design tokens
+   ========================================================== */
+@theme {
+  /* Primary — soft pink */
+  --color-pink-50: #fff5f8;
+  --color-pink-100: #ffe9f0;
+  --color-pink-200: #ffd3e1;
+  --color-pink-300: #ffb6cd;
+  --color-pink-400: #f994b3;
+  --color-pink-500: #ec7099;
+  --color-pink-600: #d4527f;
+
+  /* Secondary — lily leaf sage & petal gold */
+  --color-sage-100: #eef3ea;
+  --color-sage-300: #bccfb2;
+  --color-sage-500: #86a078;
+  --color-gold-300: #f3dca6;
+  --color-gold-500: #d9b45c;
+
+  /* Backgrounds */
+  --color-ivory: #fffbf3;
+  --color-cream: #fdf5e8;
+  --color-white: #ffffff;
+
+  /* Text */
+  --color-ink: #4a3340;
+  --color-ink-soft: #7a6270;
+  --color-ink-faint: #a8929f;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-petal: 2rem 0.5rem 2rem 0.5rem;
+  --radius-pill: 9999px;
+
+  /* Shadows (pink-tinted, soft) */
+  --shadow-soft: 0 4px 20px -4px rgb(236 112 153 / 0.18);
+  --shadow-bloom: 0 12px 40px -10px rgb(236 112 153 / 0.30);
+  --shadow-glow: 0 0 0 6px rgb(255 182 205 / 0.35);
+
+  /* Spacing scale for sections (used as py-section, etc.) */
+  --spacing-section: clamp(4rem, 8vw, 7rem);
+  --spacing-gutter: clamp(1.25rem, 4vw, 2rem);
+
+  /* Easing & duration (smooth cinematic, for later use) */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-slow: 700ms;
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  h3 { font-size: clamp(1.5rem, 2.5vw, 1.875rem); }
+
+  a { color: var(--color-pink-600); text-underline-offset: 0.2em; }
+  a:hover { color: var(--color-pink-500); }
+
+  ::selection { background: var(--color-pink-200); color: var(--color-ink); }
+
+  :focus-visible {
+    outline: 3px solid var(--color-pink-400);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================
+   Components
+   ========================================================== */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .section {
+    padding-block: var(--spacing-section);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-pink-500);
+  }
+
+  .card {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 1.5rem;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 300ms var(--ease-cinematic),
+      color 300ms var(--ease-cinematic),
+      box-shadow 300ms var(--ease-cinematic),
+      transform 300ms var(--ease-cinematic);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-primary {
+    background: var(--color-pink-500);
+    color: var(--color-white);
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-primary:hover {
+    background: var(--color-pink-600);
+    color: var(--color-white);
+    box-shadow: var(--shadow-bloom);
+  }
+
+  .btn-secondary {
+    background: var(--color-pink-100);
+    color: var(--color-pink-600);
+  }
+  .btn-secondary:hover {
+    background: var(--color-pink-200);
+    color: var(--color-pink-600);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border-color: var(--color-pink-300);
+    color: var(--color-pink-600);
+  }
+  .btn-outline:hover {
+    background: var(--color-pink-50);
+    border-color: var(--color-pink-400);
+    color: var(--color-pink-600);
+  }
+
+  .btn-sm { padding: 0.5rem 1.25rem; font-size: 0.9375rem; }
+  .btn-lg { padding: 1rem 2.25rem; font-size: 1.125rem; }
+}
+
+/* Scroll/entrance reveal: hidden only when JS runs and motion is allowed */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] { opacity: 0; visibility: hidden; }
+}
+
+/* ==========================================================
+   Utilities
+   ========================================================== */
+@layer utilities {
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

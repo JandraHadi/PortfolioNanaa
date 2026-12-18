@@ -1,0 +1,17 @@
+---
+import PhotoGallery from '../PhotoGallery.astro';
+import SectionHeading from '../SectionHeading.astro';
+import { lensPhotos } from '../../data/profile';
+---
+
+<section id="lens" class="section bg-cream/60" aria-labelledby="lens-title">
+  <div class="container-page">
+    <SectionHeading
+      id="lens-title"
+      eyebrow="Fotografi"
+      title="Through My Lens"
+      subtitle="Potongan momen yang kutangkap lewat kamera."
+    />
+    <PhotoGallery photos={lensPhotos} class="mt-14" />
+  </div>
+</section>
